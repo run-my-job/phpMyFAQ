@@ -1,13 +1,13 @@
 name: phpMyFAQ Nightly 4.0 Build
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
   schedule:
     - cron: '0 2 * * *'
 
 jobs:
   run:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -42,7 +42,8 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-versions }}
-          extensions: mbstring, curl, fileinfo, filter, gd, json, zip, xml, sqlite3, xdebug, pcov
+          extensions: mbstring, curl, fileinfo, filter, gd, json, zip, xml, 
+            sqlite3, xdebug, pcov
           coverage: xdebug
 
       - name: Get composer cache directory
@@ -94,7 +95,8 @@ jobs:
       - name: Create release artifact
         uses: montudor/action-zip@v1.0.0
         with:
-          args: zip -X -r phpMyFAQ-${{ env.release_name }}.zip phpmyfaq -x "phpmyfaq/src/libs/tecnickcom/tcpdf/fonts/*"
+          args: zip -X -r phpMyFAQ-${{ env.release_name }}.zip phpmyfaq -x 
+            "phpmyfaq/src/libs/tecnickcom/tcpdf/fonts/*"
 
       - name: Update nightly release
         uses: softprops/action-gh-release@v2
